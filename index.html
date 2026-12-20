@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Cómo nos conviene arrendar el apartamento? | Análisis Comparativo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #0f3d5e;       /* Azul petróleo */
+      --primary-dark: #0a2940;
+      --primary-soft: #e8f1f6;
+      --green: #16805c;
+      --green-soft: #e7f6f0;
+      --orange: #d96b1f;
+      --orange-soft: #fdf0e6;
+      --text: #1e293b;
+      --muted: #5b6b7c;
+      --border: #dfe5ec;
+      --shadow: 0 10px 30px rgba(15, 61, 94, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Barra superior */
+    .top-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 58px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 0.92rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slide-counter {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 9%;
+      background: linear-gradient(90deg, var(--primary), var(--green));
+      transition: width 0.35s ease;
+    }
+
+    /* Botones */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Contenedor de diapositivas */
+    .slides-container {
+      padding-top: 74px;
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      padding: 16px 24px 32px;
+    }
+
+    .slide.active {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* Portada */
+    .hero-slide {
+      min-height: calc(100vh - 180px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      background: var(--surface);
+      padding: 56px 48px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.12;
+      color: var(--primary);
+      font-weight: 800;
+      max-width: 820px;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 32px;
+    }
+
+    .hero-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .hero-pill {
+      background: var(--primary-soft);
+      border: 1px solid #d2e3ee;
+      padding: 12px 20px;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pill-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .hero-pill strong {
+      color: var(--primary);
+      font-size: 0.98rem;
+    }
+
+    /* Encabezados de sección */
+    .section-header {
+      margin-bottom: 20px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 8px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .align-center { align-items: stretch; }
+    .mb-16 { margin-bottom: 16px; }
+    .mt-16 { margin-top: 16px; }
+    .text-right { text-align: right; }
+    .text-center { text-align: center; }
+    .text-green { color: var(--green); }
+    .text-orange { color: var(--orange); }
+    .text-blue { color: var(--primary); }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 16px rgba(15, 61, 94, 0.04);
+    }
+
+    .card-title {
+      font-size: 1.02rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    /* Tablas */
+    .table-responsive {
+      overflow-x: auto;
+    }
+
+    .data-table, .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .data-table th, .matrix-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+      border-bottom: 2px solid #cbd9e4;
+    }
+
+    .data-table td, .matrix-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .highlight-row td { background: #f0f6fa; }
+    .subtotal-row td { background: #f8fafc; }
+
+    /* Barra composición */
+    .composition-bar {
+      display: flex;
+      height: 76px;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      font-size: 0.8rem;
+      color: #fff;
+    }
+
+    .comp-segment {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+    }
+
+    .comp-canon { background: var(--primary); }
+    .comp-admin { background: var(--orange); }
+
+    /* Callouts */
+    .callout {
+      padding: 13px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      margin-top: 14px;
+    }
+
+    .callout-warning {
+      background: var(--orange-soft);
+      border-left: 4px solid var(--orange);
+      color: #7c3a0b;
+    }
+
+    .callout-info {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .mini-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    /* Cálculos */
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 0;
+      font-size: 0.92rem;
+      gap: 12px;
+    }
+
+    .calc-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0;
+    }
+
+    .calc-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .total-amount {
+      font-size: 1.55rem;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .formula-box {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .equiv-box {
+      margin-top: 12px;
+      background: var(--green-soft);
+      color: var(--green);
+      padding: 10px 14px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    /* Listas de servicios */
+    .check-grid, .owner-grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    .check-grid li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .owner-grid li::before {
+      content: "• ";
+      color: var(--orange);
+      font-weight: 700;
+    }
+
+    .compact-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 10px;
+      font-size: 0.78rem;
+      color: var(--text);
+    }
+
+    /* Gráficos de barras */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 24px;
+      background: #edf2f7;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 8px;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .bar-fill.fill-green { background: var(--green); }
+    .bar-fill.fill-blue { background: var(--primary); }
+    .bar-fill.fill-orange { background: var(--orange); }
+    .bar-fill.fill-slate { background: #3b6b8e; }
+
+    /* Tarjetas de insights */
+    .insight-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 0.84rem;
+    }
+
+    .insight-card h4 {
+      margin-bottom: 5px;
+      color: var(--primary);
+    }
+
+    .border-green { border-top-color: var(--green); }
+    .border-blue { border-top-color: var(--primary); }
+    .border-orange { border-top-color: var(--orange); }
+
+    /* Matriz de responsabilidades */
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-agency { background: var(--primary-soft); color: var(--primary); }
+    .badge-owner { background: var(--orange-soft); color: #9a440b; }
+    .badge-shared { background: var(--green-soft); color: var(--green); }
+
+    .matrix-card {
+      max-height: 60vh;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    /* Escenarios */
+    .scenario-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .scenario-num {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .scenario-card h3 {
+      color: var(--primary);
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .scenario-item {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .scenario-item span {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .tag-corretaje { color: var(--orange); }
+    .tag-consignacion { color: var(--primary); }
+    .tag-seguro { color: var(--green); }
+
+    /* Matriz de decisión */
+    .quadrant-wrapper {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .axis-y, .axis-x {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .quadrant-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .quad-cell {
+      min-height: 118px;
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+
+    .quad-seguro { background: var(--green-soft); border-color: #a9dcc8; }
+    .quad-corretaje { background: var(--orange-soft); border-color: #f3c6a5; }
+    .quad-consignacion { background: var(--primary-soft); border-color: #b7d2e4; }
+
+    .quad-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-bottom: 6px;
+    }
+
+    .dot-green { background: var(--green); }
+    .dot-orange { background: var(--orange); }
+    .dot-blue { background: var(--primary); }
+
+    .strategy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .strategy-item p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Simulador interactivo */
+    .sim-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .sim-header .card-title { margin-bottom: 0; }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .sim-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .sim-field input {
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #f8fafc;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .sim-field input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    /* Conclusión */
+    .conclusion-slide { text-align: center; }
+
+    .conclusion-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: left;
+    }
+
+    .c-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
+    .badge-orange { background: var(--orange-soft); color: var(--orange); }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+
+    .c-cost {
+      margin-top: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+
+    .final-question {
+      margin: 28px auto 22px;
+      max-width: 780px;
+      background: var(--primary);
+      color: #fff;
+      padding: 26px 32px;
+      border-radius: 16px;
+    }
+
+    .q-label {
+      display: inline-block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.8;
+      margin-bottom: 8px;
+    }
+
+    .final-question p {
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    /* Navegación inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 62px;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.88rem;
+    }
+
+    .nav-btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .dots-container {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .dot.active {
+      width: 24px;
+      border-radius: 99px;
+      background: var(--primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .grid-2, .grid-3, .grid-4 {
+        grid-template-columns: 1fr;
+      }
+      .hero-slide {
+        padding: 36px 24px;
+      }
+      .check-grid, .owner-grid, .compact-list {
+        grid-template-columns: 1fr;
+      }
+      .dots-container {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Impresión / PDF */
+    @media print {
+      .top-bar, .bottom-nav {
+        display: none !important;
+      }
+      .slides-container {
+        padding: 0;
+      }
+      .slide {
+        display: block !important;
+        opacity: 1 !important;
+        transform: none !important;
+        page-break-after: always;
+        padding: 18px;
+      }
+      .matrix-card {
+        max-height: none;
+        overflow: visible;
+      }
+      .bar-fill {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra superior de progreso y acciones -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-text">Análisis de Arrendamiento · 12 Meses</span>
+    </div>
+    <div class="top-actions">
+      <span id="slideCounter" class="slide-counter">1 / 11</span>
+      <button id="printBtn" class="btn-outline" title="Imprimir o guardar como PDF">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 9V2h12v7"></path>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+          <rect x="6" y="14" width="12" height="8"></rect>
+        </svg>
+        Imprimir / PDF
+      </button>
+    </div>
+    <div class="progress-track">
+      <div id="progressBar" class="progress-fill"></div>
+    </div>
+  </header>
+
+  <!-- Contenedor principal de diapositivas -->
+  <main id="slidesContainer" class="slides-container">
+
+    <!-- DIAPOSITIVA 1: PORTADA -->
+    <section class="slide active" data-title="Portada">
+      <div class="slide-inner hero-slide">
+        <div class="eyebrow">Consultoría Inmobiliaria y Financiera</div>
+        <h1 class="hero-title">¿CÓMO NOS CONVIENE ARRENDAR EL APARTAMENTO?</h1>
+        <p class="hero-subtitle">
+          Análisis comparativo de costos, servicios, riesgos y responsabilidades durante 12 meses.
+        </p>
+        <div class="hero-cards">
+          <div class="hero-pill">
+            <span class="pill-label">Modalidad 1</span>
+            <strong>Corretaje</strong>
+          </div>
+          <div class="hero-pill">
+            <span class="pill-label">Modalidad 2</span>
+            <strong>Consignación Total</strong>
+          </div>
+          <div class="hero-pill">
+            <span class="pill-label">Modalidad 3</span>
+            <strong>Solo Seguro (Don Gustavo)</strong>
+          </div>
+        </div>
+        <button class="btn-primary next-trigger">
+          Iniciar presentación
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 2: INFORMACIÓN FINANCIERA BASE -->
+    <section class="slide" data-title="Base Financiera">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">01 · Base de Cálculo</span>
+          <h2>Información Financiera Base</h2>
+          <p>Todas las simulaciones de este informe parten exclusivamente de estos valores durante un periodo de 12 meses.</p>
+        </div>
+
+        <div class="grid-2 align-center">
+          <div class="card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th class="text-right">Valor</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="highlight-row">
+                  <td><strong>Valor mensual total (incluye administración)</strong></td>
+                  <td class="text-right"><strong>$7.200.000</strong></td>
+                </tr>
+                <tr>
+                  <td>Administración del edificio</td>
+                  <td class="text-right">$1.200.000</td>
+                </tr>
+                <tr>
+                  <td>Canon neto de arrendamiento</td>
+                  <td class="text-right">$6.000.000</td>
+                </tr>
+                <tr>
+                  <td>Periodo de comparación</td>
+                  <td class="text-right">12 meses</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">¿Cómo se compone el valor total?</h3>
+            <div class="composition-bar">
+              <div class="comp-segment comp-canon" style="width: 83.33%;">
+                <span>Canon neto<br><strong>$6.000.000</strong> (83,3%)</span>
+              </div>
+              <div class="comp-segment comp-admin" style="width: 16.67%;">
+                <span>Admin<br><strong>$1.2M</strong></span>
+              </div>
+            </div>
+            <div class="callout callout-warning">
+              <strong>Regla clave para no duplicar costos:</strong>
+              El valor total de <strong>$7.200.000</strong> ya incluye los <strong>$1.200.000</strong> de administración. Nunca se debe sumar nuevamente la administración al total.
+            </div>
+            <div class="mini-note">
+              <strong>Nota sobre bases de cálculo:</strong> La comisión de <em>corretaje</em> se calcula sobre el canon neto ($6.000.000). Las comisiones y seguros de <em>consignación</em> se calculan sobre el valor total ($7.200.000).
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 3: MODALIDAD 1 CORRETAJE -->
+    <section class="slide" data-title="Corretaje">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">02 · Modalidad 1</span>
+          <h2>Corretaje (Pago Único Inicial)</h2>
+          <p>Se paga una sola vez a la inmobiliaria para conseguir el arrendatario y realizar la vinculación y entrega inicial.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Cálculo del costo inicial</h3>
+            <div class="calc-row">
+              <span>Comisión única (1 canon neto, sin administración)</span>
+              <strong>$6.000.000</strong>
+            </div>
+            <div class="calc-row">
+              <span>Seguro (50% sobre valor total de $7.200.000)</span>
+              <strong>$3.600.000</strong>
+            </div>
+            <div class="calc-divider"></div>
+            <div class="calc-total">
+              <span>Costo total inicial</span>
+              <span class="total-amount">$9.600.000</span>
+            </div>
+            <p class="formula-box">$6.000.000 + $3.600.000 = $9.600.000</p>
+
+            <div class="callout callout-warning">
+              <strong>Aclaración importante:</strong> Esta modalidad es distinta al seguro contratado directamente con don Gustavo. Una vez se firma el contrato y se entrega el inmueble, el propietario asume todas las gestiones posteriores.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Servicios incluidos en el corretaje</h3>
+            <ul class="check-grid">
+              <li>Avalúo y fijación del canon</li>
+              <li>Fotografía y publicidad en portales</li>
+              <li>Búsqueda de interesados</li>
+              <li>Atención y programación de visitas</li>
+              <li>Mostrar el apartamento</li>
+              <li>Estudio de documentos mediante aseguradora</li>
+              <li>Verificación de solvencia</li>
+              <li>Gestión y aprobación del seguro</li>
+              <li>Elaboración del contrato</li>
+              <li>Firma y formalización</li>
+              <li>Inventario inicial</li>
+              <li>Registro fotográfico</li>
+              <li>Entrega formal del inmueble</li>
+              <li>Inventario y revisión final según servicio contratado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 4: MODALIDAD 2 CONSIGNACIÓN TOTAL -->
+    <section class="slide" data-title="Consignación Total">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">03 · Modalidad 2</span>
+          <h2>Consignación Total (Administración 12 Meses)</h2>
+          <p>La inmobiliaria administra el inmueble todo el año. La comisión, el IVA (19% sobre comisión) y el seguro (2,59%) se calculan mensualmente sobre <strong>$7.200.000</strong>.</p>
+        </div>
+
+        <div class="card mb-16">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th class="text-right">Techos Urbanos (8%)</th>
+                  <th class="text-right">REMAX (12%)</th>
+                  <th class="text-right">RV Inmobiliaria (12,5%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Comisión mensual</td>
+                  <td class="text-right">$576.000</td>
+                  <td class="text-right">$864.000</td>
+                  <td class="text-right">$900.000</td>
+                </tr>
+                <tr>
+                  <td>IVA (19% sobre comisión)</td>
+                  <td class="text-right">$109.440</td>
+                  <td class="text-right">$164.160</td>
+                  <td class="text-right">$171.000</td>
+                </tr>
+                <tr>
+                  <td>Seguro mensual (2,59%)</td>
+                  <td class="text-right">$186.480</td>
+                  <td class="text-right">$186.480</td>
+                  <td class="text-right">$186.480</td>
+                </tr>
+                <tr class="subtotal-row">
+                  <td><strong>Total mensual</strong></td>
+                  <td class="text-right"><strong>$871.920</strong></td>
+                  <td class="text-right"><strong>$1.214.640</strong></td>
+                  <td class="text-right"><strong>$1.257.480</strong></td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Total anual (12 meses)</strong></td>
+                  <td class="text-right text-green"><strong>$10.463.040</strong></td>
+                  <td class="text-right"><strong>$14.575.680</strong></td>
+                  <td class="text-right"><strong>$15.089.760</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Comparativo anual animado</h3>
+            <div id="consignacionChart" class="bar-chart"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Qué incluye la consignación integral</h3>
+            <div class="compact-list">
+              <span>• Publicidad y consecución</span>
+              <span>• Estudio de solvencia</span>
+              <span>• Contrato y formalización</span>
+              <span>• Trámite del seguro</span>
+              <span>• Inventario y entrega</span>
+              <span>• Recaudo mensual</span>
+              <span>• Gestión de cobranza</span>
+              <span>• Pago/control de administración</span>
+              <span>• Control de servicios públicos</span>
+              <span>• Incrementos anuales IPC</span>
+              <span>• Atención al arrendatario</span>
+              <span>• Visitas periódicas</span>
+              <span>• Atención de emergencias</span>
+              <span>• Diagnóstico de daños</span>
+              <span>• Cotización y reparaciones</span>
+              <span>• Supervisión de arreglos</span>
+              <span>• Reclamaciones a aseguradora</span>
+              <span>• Seguimiento indemnizaciones</span>
+              <span>• Acompañamiento jurídico*</span>
+              <span>• Inspección final y liquidación</span>
+            </div>
+            <p class="mini-note">*Según contrato. El propietario delega la gestión cotidiana y recibe el dinero conforme al contrato.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 5: MODALIDAD 3 SOLO SEGURO -->
+    <section class="slide" data-title="Solo Seguro">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">04 · Modalidad 3</span>
+          <h2>Solo Seguro con Don Gustavo</h2>
+          <p>Esta modalidad <strong>NO es corretaje</strong>. Se contrata únicamente el seguro y el propietario realiza personalmente toda la gestión.</p>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Cálculo de la póliza anual</h3>
+            <div class="calc-row">
+              <span>50% del valor total del arrendamiento ($7.200.000)</span>
+              <strong>$3.600.000</strong>
+            </div>
+            <div class="calc-row">
+              <span>Adicional para incluir administración</span>
+              <strong>$200.000</strong>
+            </div>
+            <div class="calc-divider"></div>
+            <div class="calc-total">
+              <span>Total anual</span>
+              <span class="total-amount text-green">$3.800.000</span>
+            </div>
+            <p class="formula-box">$3.600.000 + $200.000 = $3.800.000</p>
+            <div class="equiv-box">
+              Equivalente mensual: <strong>$316.667 / mes</strong>
+            </div>
+            <div class="callout callout-info">
+              <strong>Pago de protección:</strong> Este valor cubre únicamente la póliza de seguro (con administración incluida), sujeto a las coberturas y condiciones contratadas.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Gestiones que asume el propietario</h3>
+            <ul class="owner-grid">
+              <li>Publicar el inmueble</li>
+              <li>Tomar fotografías</li>
+              <li>Responder interesados</li>
+              <li>Agendar visitas</li>
+              <li>Mostrar el apartamento</li>
+              <li>Solicitar documentos</li>
+              <li>Coordinar estudio de solvencia</li>
+              <li>Gestionar aprobación del seguro</li>
+              <li>Elaborar el contrato</li>
+              <li>Hacer inventario</li>
+              <li>Entregar el inmueble</li>
+              <li>Verificar pagos</li>
+              <li>Controlar administración y servicios</li>
+              <li>Atender al inquilino</li>
+              <li>Gestionar reparaciones y emergencias</li>
+              <li>Coordinar técnicos</li>
+              <li>Tramitar reclamaciones al seguro</li>
+              <li>Presentar facturas y soportes</li>
+              <li>Gestionar incumplimientos</li>
+              <li>Recibir el apartamento al finalizar</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 6: COMPARACIÓN GENERAL DE COSTOS -->
+    <section class="slide" data-title="Comparación General">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">05 · Panorama Financiero</span>
+          <h2>Comparación General de Costos Anuales</h2>
+          <p>Visualización de desembolso a 12 meses. <strong>Los valores no representan servicios equivalentes.</strong></p>
+        </div>
+
+        <div class="card mb-16">
+          <div id="generalChart" class="bar-chart bar-chart-large"></div>
+        </div>
+
+        <div class="grid-4">
+          <div class="insight-card border-green">
+            <h4>Solo seguro</h4>
+            <p>Es la alternativa de <strong>menor costo</strong> ($3.800.000), pero todo el trabajo recae en el propietario.</p>
+          </div>
+          <div class="insight-card border-blue">
+            <h4>Corretaje + seguro</h4>
+            <p>Incluye búsqueda y vinculación inicial ($9.600.000), <strong>sin administración posterior</strong>.</p>
+          </div>
+          <div class="insight-card border-green">
+            <h4>Techos Urbanos</h4>
+            <p>Ofrece administración integral a un costo menor ($10.463.040) que REMAX y RV.</p>
+          </div>
+          <div class="insight-card border-orange">
+            <h4>REMAX y RV</h4>
+            <p>Administración integral con comisiones superiores ($14.575.680 y $15.089.760).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 7: MATRIZ DE RESPONSABILIDADES -->
+    <section class="slide" data-title="Matriz de Responsabilidades">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">06 · Operación</span>
+          <h2>Matriz de Responsabilidades (21 Actividades)</h2>
+          <div class="legend-row">
+            <span class="legend-item"><span class="icon-badge badge-agency">🏢</span> Inmobiliaria</span>
+            <span class="legend-item"><span class="icon-badge badge-owner">👤</span> Propietario</span>
+            <span class="legend-item"><span class="icon-badge badge-shared">🤝</span> Acompañamiento compartido</span>
+          </div>
+        </div>
+
+        <div class="card matrix-card">
+          <div class="table-responsive">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Actividad</th>
+                  <th class="text-center">Corretaje</th>
+                  <th class="text-center">Consignación</th>
+                  <th class="text-center">Solo Seguro</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 8: ESCENARIOS DE IMPREVISTOS -->
+    <section class="slide" data-title="Imprevistos">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">07 · Gestión de Riesgos</span>
+          <h2>¿Qué pasa cuando hay un imprevisto?</h2>
+          <p>Comparación operativa ante tres situaciones frecuentes durante el arrendamiento.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="scenario-card">
+            <div class="scenario-num">Escenario 1</div>
+            <h3>💧 Fuga de agua</h3>
+            <div class="scenario-item">
+              <span class="tag-corretaje">Corretaje</span>
+              <p>El propietario busca técnico, coordina y paga.</p>
+            </div>
+            <div class="scenario-item">
+              <span class="tag-consignacion">Consignación</span>
+              <p>La inmobiliaria recibe el reporte y coordina la atención.</p>
+            </div>
+            <div class="scenario-item">
+              <span class="tag-seguro">Solo seguro</span>
+              <p>El propietario gestiona todo.</p>
+            </div>
+          </div>
+
+          <div class="scenario-card">
+            <div class="scenario-num">Escenario 2</div>
+            <h3>⚠️ Arrendatario deja de pagar</h3>
+            <div class="scenario-item">
+              <span class="tag-corretaje">Corretaje</span>
+              <p>El propietario realiza cobros y gestiona la reclamación.</p>
+            </div>
+            <div class="scenario-item">
+              <span class="tag-consignacion">Consignación</span>
+              <p>La inmobiliaria gestiona cobranza y reclamación.</p>
+            </div>
+            <div class="scenario-item">
+              <span class="tag-seguro">Solo seguro</span>
+              <p>El propietario tramita la reclamación.</p>
+            </div>
+          </div>
+
+          <div class="scenario-card">
+            <div class="scenario-num">Escenario 3</div>
+            <h3>🛠️ Daños al finalizar el contrato</h3>
+            <div class="scenario-item">
+              <span class="tag-corretaje">Corretaje</span>
+              <p>El propietario compara inventario y gestiona reclamaciones.</p>
+            </div>
+            <div class="scenario-item">
+              <span class="tag-consignacion">Consignación</span>
+              <p>La inmobiliaria realiza inspección y gestiona el cierre.</p>
+            </div>
+            <div class="scenario-item">
+              <span class="tag-seguro">Solo seguro</span>
+              <p>El propietario hace inventario, documenta y reclama.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="callout callout-warning mt-16">
+          <strong>Nota sobre pólizas:</strong> La aseguradora responde únicamente por los conceptos expresamente cubiertos. La cobertura jurídica y de daños depende de las condiciones particulares de cada póliza.
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 9: COSTO VS TRANQUILIDAD -->
+    <section class="slide" data-title="Costo vs Tranquilidad">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">08 · Matriz de Decisión</span>
+          <h2>Costo vs. Tranquilidad</h2>
+          <p>La diferencia de costo compra servicios, tiempo, acompañamiento y delegación de responsabilidades.</p>
+        </div>
+
+        <div class="grid-2 align-center">
+          <div class="card">
+            <div class="quadrant-wrapper">
+              <div class="axis-y">Mayor intervención del propietario ↑</div>
+              <div class="quadrant-grid">
+                <div class="quad-cell quad-seguro">
+                  <div class="quad-dot dot-green"></div>
+                  <strong>Solo Seguro</strong>
+                  <span>$3.8M / año</span>
+                  <small>Menor costo · Máxima gestión</small>
+                </div>
+                <div class="quad-cell"></div>
+                <div class="quad-cell quad-corretaje">
+                  <div class="quad-dot dot-orange"></div>
+                  <strong>Corretaje</strong>
+                  <span>$9.6M (único)</span>
+                  <small>Costo inicial medio · Gestión posterior</small>
+                </div>
+                <div class="quad-cell quad-consignacion">
+                  <div class="quad-dot dot-blue"></div>
+                  <strong>Consignación</strong>
+                  <span>$10.4M – $15.0M</span>
+                  <small>Mayor costo · Mínima gestión diaria</small>
+                </div>
+              </div>
+              <div class="axis-x">Menor costo ← ——— → Mayor costo económico</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Lectura estratégica</h3>
+            <div class="strategy-list">
+              <div class="strategy-item">
+                <strong class="text-green">Solo seguro</strong>
+                <p>Menor costo económico, mayor responsabilidad operativa para el propietario desde el día uno.</p>
+              </div>
+              <div class="strategy-item">
+                <strong class="text-orange">Corretaje</strong>
+                <p>Costo inicial intermedio. Resuelve la búsqueda y firma, pero la administración posterior queda en manos del propietario.</p>
+              </div>
+              <div class="strategy-item">
+                <strong class="text-blue">Consignación</strong>
+                <p>Mayor costo anual, menor intervención cotidiana del propietario durante los 12 meses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 10: SIMULADOR INTERACTIVO EN VIVO -->
+    <section class="slide" data-title="Simulador en Vivo">
+      <div class="slide-inner">
+        <div class="section-header">
+          <span class="section-tag">09 · Simulador Interactivo</span>
+          <h2>Recalcula escenarios en vivo</h2>
+          <p>Ajusta el canon, la administración y los porcentajes de comisión para ver el impacto real en los 12 meses.</p>
+        </div>
+
+        <div class="grid-2">
+          <!-- Panel de controles -->
+          <div class="card">
+            <div class="sim-header">
+              <h3 class="card-title">Parámetros del cálculo</h3>
+              <button id="simResetBtn" class="btn-outline" type="button">Restaurar base</button>
+            </div>
+
+            <div class="sim-grid">
+              <label class="sim-field">
+                <span>Canon neto mensual (sin admin)</span>
+                <input id="simCanon" type="number" step="100000" min="0" value="6000000" />
+              </label>
+
+              <label class="sim-field">
+                <span>Administración del edificio</span>
+                <input id="simAdmin" type="number" step="50000" min="0" value="1200000" />
+              </label>
+
+              <label class="sim-field">
+                <span>Comisión Techos Urbanos (%)</span>
+                <input id="simPctTechos" type="number" step="0.5" min="0" max="30" value="8" />
+              </label>
+
+              <label class="sim-field">
+                <span>Comisión REMAX (%)</span>
+                <input id="simPctRemax" type="number" step="0.5" min="0" max="30" value="12" />
+              </label>
+
+              <label class="sim-field">
+                <span>Comisión RV Inmobiliaria (%)</span>
+                <input id="simPctRV" type="number" step="0.5" min="0" max="30" value="12.5" />
+              </label>
+
+              <label class="sim-field">
+                <span>Seguro consignación (% mensual)</span>
+                <input id="simPctSeguro" type="number" step="0.01" min="0" max="15" value="2.59" />
+              </label>
+
+              <label class="sim-field">
+                <span>IVA sobre comisión (%)</span>
+                <input id="simIVA" type="number" step="1" min="0" max="30" value="19" />
+              </label>
+
+              <label class="sim-field">
+                <span>Adicional admin Don Gustavo ($)</span>
+                <input id="simGustavoExtra" type="number" step="50000" min="0" value="200000" />
+              </label>
+            </div>
+
+            <div class="callout callout-info mt-16">
+              <strong>Valor total mensual (Canon + Administración):</strong>
+              <span id="simTotalMensualBase">$7.200.000</span>
+            </div>
+          </div>
+
+          <!-- Panel de resultados en vivo -->
+          <div class="card">
+            <h3 class="card-title">Resultados proyectados (12 meses)</h3>
+            <div class="table-responsive mb-16">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Modalidad</th>
+                    <th class="text-right">Mensual equiv.</th>
+                    <th class="text-right">Total 12 meses</th>
+                  </tr>
+                </thead>
+                <tbody id="simResultsBody"></tbody>
+              </table>
+            </div>
+
+            <h3 class="card-title">Comparativo visual en vivo</h3>
+            <div id="simChart" class="bar-chart"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 11: CONCLUSIÓN -->
+    <section class="slide" data-title="Conclusión">
+      <div class="slide-inner conclusion-slide">
+        <span class="section-tag">10 · Conclusión</span>
+        <h2>¿Qué estamos comprando realmente?</h2>
+
+        <div class="grid-3 mt-16">
+          <div class="conclusion-card">
+            <div class="c-badge badge-orange">Corretaje</div>
+            <p>Pagamos por <strong>conseguir un buen arrendatario</strong> y formalizar la entrega inicial.</p>
+            <div class="c-cost">$9.600.000 (pago único)</div>
+          </div>
+
+          <div class="conclusion-card">
+            <div class="c-badge badge-blue">Consignación</div>
+            <p>Pagamos por <strong>delegar la administración</strong> y la gestión del apartamento durante todo el contrato.</p>
+            <div class="c-cost">$10.463.040 – $15.089.760 / año</div>
+          </div>
+
+          <div class="conclusion-card">
+            <div class="c-badge badge-green">Solo Seguro</div>
+            <p>Pagamos por <strong>protección aseguradora</strong>, pero conservamos todas las responsabilidades de administración.</p>
+            <div class="c-cost">$3.800.000 / año</div>
+          </div>
+        </div>
+
+        <div class="final-question">
+          <span class="q-label">Pregunta para decidir juntos</span>
+          <p>
+            ¿Preferimos ahorrar dinero y asumir personalmente la gestión, o pagar por delegar las responsabilidades y tener mayor tranquilidad durante el año?
+          </p>
+        </div>
+
+        <button id="restartBtn" class="btn-outline">Volver al inicio</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Navegación inferior -->
+  <footer class="bottom-nav">
+    <button id="prevBtn" class="nav-btn" disabled>← Anterior</button>
+    <div id="dotsContainer" class="dots-container"></div>
+    <button id="nextBtn" class="nav-btn nav-btn-primary">Siguiente →</button>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const slides = Array.from(document.querySelectorAll(".slide"));
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const slideCounter = document.getElementById("slideCounter");
+      const progressBar = document.getElementById("progressBar");
+      const dotsContainer = document.getElementById("dotsContainer");
+      const printBtn = document.getElementById("printBtn");
+      const restartBtn = document.getElementById("restartBtn");
+
+      let current = 0;
+
+      // Datos de gráficos estáticos
+      const consignacionData = [
+        { label: "Techos Urbanos (8% + IVA + seguro)", value: 10463040, cls: "fill-green" },
+        { label: "REMAX (12% + IVA + seguro)", value: 14575680, cls: "fill-slate" },
+        { label: "RV Inmobiliaria (12,5% + IVA + seguro)", value: 15089760, cls: "fill-orange" }
+      ];
+
+      const generalData = [
+        { label: "Solo seguro don Gustavo", value: 3800000, cls: "fill-green" },
+        { label: "Corretaje + seguro (pago único)", value: 9600000, cls: "fill-orange" },
+        { label: "Consignación Techos Urbanos", value: 10463040, cls: "fill-blue" },
+        { label: "Consignación REMAX", value: 14575680, cls: "fill-slate" },
+        { label: "Consignación RV", value: 15089760, cls: "fill-orange" }
+      ];
+
+      // Matriz de responsabilidades (21 filas)
+      const responsibilities = [
+        ["1", "Publicidad", "agency", "agency", "owner"],
+        ["2", "Búsqueda de arrendatario", "agency", "agency", "owner"],
+        ["3", "Agendamiento de visitas", "agency", "agency", "owner"],
+        ["4", "Mostrar apartamento", "agency", "agency", "owner"],
+        ["5", "Estudio de solvencia", "agency", "agency", "owner"],
+        ["6", "Elaboración del contrato", "agency", "agency", "owner"],
+        ["7", "Activación del seguro", "agency", "agency", "owner"],
+        ["8", "Inventario inicial", "agency", "agency", "owner"],
+        ["9", "Entrega del inmueble", "agency", "agency", "owner"],
+        ["10", "Cobranza mensual", "owner", "agency", "owner"],
+        ["11", "Pago de administración", "owner", "agency", "owner"],
+        ["12", "Control de servicios públicos", "owner", "agency", "owner"],
+        ["13", "Atención al inquilino", "owner", "agency", "owner"],
+        ["14", "Visitas periódicas", "owner", "agency", "owner"],
+        ["15", "Reparaciones", "owner", "agency", "owner"],
+        ["16", "Emergencias", "owner", "agency", "owner"],
+        ["17", "Reclamaciones al seguro", "owner", "agency", "owner"],
+        ["18", "Seguimiento de indemnizaciones", "owner", "agency", "owner"],
+        ["19", "Incremento IPC", "owner", "agency", "owner"],
+        ["20", "Inventario final", "shared", "agency", "owner"],
+        ["21", "Liquidación del contrato", "owner", "agency", "owner"]
+      ];
+
+      function formatCOP(num) {
+        return "$" + Math.round(num).toLocaleString("es-CO");
+      }
+
+      function renderChart(containerId, data) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const max = Math.max(...data.map(d => d.value), 1);
+        el.innerHTML = data.map(item => `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${item.label}</span>
+              <span>${formatCOP(item.value)}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${item.cls}" data-width="${(item.value / max) * 100}%"></div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function animateVisibleBars() {
+        document.querySelectorAll(".bar-fill").forEach(bar => {
+          const parentSlide = bar.closest(".slide");
+          if (parentSlide && parentSlide.classList.contains("active")) {
+            bar.style.width = "0%";
+            requestAnimationFrame(() => {
+              setTimeout(() => {
+                bar.style.width = bar.dataset.width;
+              }, 80);
+            });
+          }
+        });
+      }
+
+      function badgeHTML(role) {
+        if (role === "agency") return `<span class="icon-badge badge-agency">🏢 Inmobiliaria</span>`;
+        if (role === "owner") return `<span class="icon-badge badge-owner">👤 Propietario</span>`;
+        return `<span class="icon-badge badge-shared">🤝 Compartido</span>`;
+      }
+
+      function renderMatrix() {
+        const tbody = document.getElementById("matrixBody");
+        if (!tbody) return;
+        tbody.innerHTML = responsibilities.map(([n, task, corr, cons, seg]) => `
+          <tr>
+            <td>${n}</td>
+            <td><strong>${task}</strong></td>
+            <td class="text-center">${badgeHTML(corr)}</td>
+            <td class="text-center">${badgeHTML(cons)}</td>
+            <td class="text-center">${badgeHTML(seg)}</td>
+          </tr>
+        `).join("");
+      }
+
+      function buildDots() {
+        dotsContainer.innerHTML = slides.map((_, idx) =>
+          `<span class="dot ${idx === 0 ? "active" : ""}" data-index="${idx}" title="Diapositiva ${idx + 1}"></span>`
+        ).join("");
+        dotsContainer.querySelectorAll(".dot").forEach(dot => {
+          dot.addEventListener("click", () => goToSlide(Number(dot.dataset.index)));
+        });
+      }
+
+      function goToSlide(index) {
+        if (index < 0 || index >= slides.length) return;
+        slides[current].classList.remove("active");
+        current = index;
+        slides[current].classList.add("active");
+
+        slideCounter.textContent = `${current + 1} / ${slides.length}`;
+        progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
+        prevBtn.disabled = current === 0;
+        nextBtn.disabled = current === slides.length - 1;
+
+        dotsContainer.querySelectorAll(".dot").forEach((dot, i) => {
+          dot.classList.toggle("active", i === current);
+        });
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        animateVisibleBars();
+      }
+
+      // Eventos de navegación
+      prevBtn.addEventListener("click", () => goToSlide(current - 1));
+      nextBtn.addEventListener("click", () => goToSlide(current + 1));
+      document.querySelectorAll(".next-trigger").forEach(btn =>
+        btn.addEventListener("click", () => goToSlide(current + 1))
+      );
+      if (restartBtn) restartBtn.addEventListener("click", () => goToSlide(0));
+
+      document.addEventListener("keydown", e => {
+        if (e.target.tagName === "INPUT") return;
+        if (e.key === "ArrowRight" || e.key === "PageDown") goToSlide(current + 1);
+        if (e.key === "ArrowLeft" || e.key === "PageUp") goToSlide(current - 1);
+      });
+
+      printBtn.addEventListener("click", () => {
+        document.querySelectorAll(".bar-fill").forEach(bar => {
+          bar.style.width = bar.dataset.width;
+        });
+        window.print();
+      });
+
+      // --- SIMULADOR INTERACTIVO EN VIVO ---
+      const simInputs = {
+        canon: document.getElementById("simCanon"),
+        admin: document.getElementById("simAdmin"),
+        pctTechos: document.getElementById("simPctTechos"),
+        pctRemax: document.getElementById("simPctRemax"),
+        pctRV: document.getElementById("simPctRV"),
+        pctSeguro: document.getElementById("simPctSeguro"),
+        iva: document.getElementById("simIVA"),
+        gustavoExtra: document.getElementById("simGustavoExtra")
+      };
+
+      const simDefaults = {
+        canon: 6000000,
+        admin: 1200000,
+        pctTechos: 8,
+        pctRemax: 12,
+        pctRV: 12.5,
+        pctSeguro: 2.59,
+        iva: 19,
+        gustavoExtra: 200000
+      };
+
+      function calcConsignacion(totalMensual, pctComision, pctIva, pctSeguro) {
+        const comision = totalMensual * (pctComision / 100);
+        const ivaVal = comision * (pctIva / 100);
+        const seguro = totalMensual * (pctSeguro / 100);
+        const mensual = Math.round(comision + ivaVal + seguro);
+        return { mensual, anual: mensual * 12 };
+      }
+
+      function updateSimulator() {
+        if (!simInputs.canon) return;
+
+        const canon = Math.max(0, Number(simInputs.canon.value) || 0);
+        const admin = Math.max(0, Number(simInputs.admin.value) || 0);
+        const totalMensual = canon + admin;
+
+        const pctTechos = Math.max(0, Number(simInputs.pctTechos.value) || 0);
+        const pctRemax = Math.max(0, Number(simInputs.pctRemax.value) || 0);
+        const pctRV = Math.max(0, Number(simInputs.pctRV.value) || 0);
+        const pctSeguro = Math.max(0, Number(simInputs.pctSeguro.value) || 0);
+        const pctIva = Math.max(0, Number(simInputs.iva.value) || 0);
+        const gustavoExtra = Math.max(0, Number(simInputs.gustavoExtra.value) || 0);
+
+        document.getElementById("simTotalMensualBase").textContent = formatCOP(totalMensual);
+
+        const corretajeAnual = Math.round(canon + totalMensual * 0.5);
+        const techos = calcConsignacion(totalMensual, pctTechos, pctIva, pctSeguro);
+        const remax = calcConsignacion(totalMensual, pctRemax, pctIva, pctSeguro);
+        const rv = calcConsignacion(totalMensual, pctRV, pctIva, pctSeguro);
+        const gustavoAnual = Math.round(totalMensual * 0.5 + gustavoExtra);
+        const gustavoMensual = Math.round(gustavoAnual / 12);
+
+        const rows = [
+          { label: "Solo seguro don Gustavo", mensual: gustavoMensual, anual: gustavoAnual, cls: "fill-green" },
+          { label: "Corretaje + seguro (único)", mensual: Math.round(corretajeAnual / 12), anual: corretajeAnual, cls: "fill-orange" },
+          { label: `Techos Urbanos (${pctTechos}%)`, mensual: techos.mensual, anual: techos.anual, cls: "fill-blue" },
+          { label: `REMAX (${pctRemax}%)`, mensual: remax.mensual, anual: remax.anual, cls: "fill-slate" },
+          { label: `RV Inmobiliaria (${pctRV}%)`, mensual: rv.mensual, anual: rv.anual, cls: "fill-orange" }
+        ];
+
+        const tbody = document.getElementById("simResultsBody");
+        tbody.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${r.label}</strong></td>
+            <td class="text-right">${formatCOP(r.mensual)}</td>
+            <td class="text-right"><strong>${formatCOP(r.anual)}</strong></td>
+          </tr>
+        `).join("");
+
+        const max = Math.max(...rows.map(r => r.anual), 1);
+        const chartEl = document.getElementById("simChart");
+        chartEl.innerHTML = rows.map(r => `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${r.label}</span>
+              <span>${formatCOP(r.anual)}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${r.cls}" data-width="${(r.anual / max) * 100}%" style="width: ${(r.anual / max) * 100}%"></div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      Object.values(simInputs).forEach(input => {
+        if (input) input.addEventListener("input", updateSimulator);
+      });
+
+      const simResetBtn = document.getElementById("simResetBtn");
+      if (simResetBtn) {
+        simResetBtn.addEventListener("click", () => {
+          Object.entries(simDefaults).forEach(([key, val]) => {
+            if (simInputs[key]) simInputs[key].value = val;
+          });
+          updateSimulator();
+        });
+      }
+
+      // Inicialización
+      renderChart("consignacionChart", consignacionData);
+      renderChart("generalChart", generalData);
+      renderMatrix();
+      buildDots();
+      updateSimulator();
+      goToSlide(0);
+    });
+  </script>
+</body>
+</html>
