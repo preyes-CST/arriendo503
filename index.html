@@ -47,15 +47,16 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 54px;
+      height: 56px;
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 24px;
+      padding: 0 20px;
       z-index: 100;
+      gap: 12px;
     }
 
     .brand {
@@ -65,6 +66,7 @@
       font-size: 0.9rem;
       font-weight: 700;
       color: var(--navy);
+      white-space: nowrap;
     }
 
     .brand-dot {
@@ -77,13 +79,67 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    /* Controles de audio */
+    .audio-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--navy-soft);
+      border: 1px solid #c7d9ea;
+      padding: 4px 8px;
+      border-radius: 10px;
+    }
+
+    .audio-btn {
+      background: var(--navy);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .audio-btn:hover { background: var(--navy-dark); }
+    .audio-btn.is-playing { background: var(--green); }
+
+    .audio-btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .audio-btn-secondary:hover { background: #f1f5f9; }
+    .audio-btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .audio-speed {
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 5px;
+      background: #fff;
     }
 
     .slide-counter {
       font-size: 0.84rem;
       font-weight: 600;
       color: var(--muted);
+      margin-left: 4px;
     }
 
     .progress-track {
@@ -100,6 +156,46 @@
       width: 10%;
       background: linear-gradient(90deg, var(--navy), var(--green));
       transition: width 0.35s ease;
+    }
+
+    /* Panel flotante del guion de audio */
+    .transcript-drawer {
+      position: fixed;
+      top: 64px;
+      right: 20px;
+      width: min(400px, calc(100vw - 40px));
+      max-height: 60vh;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      box-shadow: 0 18px 40px rgba(14, 47, 79, 0.16);
+      padding: 16px 18px;
+      z-index: 95;
+      display: none;
+    }
+
+    .transcript-drawer.open { display: block; }
+
+    .transcript-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .transcript-head strong {
+      font-size: 0.84rem;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .transcript-body {
+      font-size: 0.86rem;
+      color: var(--text);
+      line-height: 1.55;
     }
 
     /* Botones */
@@ -144,7 +240,7 @@
 
     /* Contenedor 16:9 */
     .deck-wrapper {
-      padding: 70px 24px 76px;
+      padding: 72px 24px 76px;
       min-height: 100vh;
       display: flex;
       align-items: center;
@@ -158,19 +254,11 @@
       animation: fadeSlide 0.35s ease forwards;
     }
 
-    .slide.active {
-      display: block;
-    }
+    .slide.active { display: block; }
 
     @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .slide-card {
@@ -244,20 +332,11 @@
       font-weight: 700;
     }
 
-    .hero-pill strong {
-      color: var(--navy);
-      font-size: 1rem;
-    }
-
-    .hero-pill small {
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
+    .hero-pill strong { color: var(--navy); font-size: 1rem; }
+    .hero-pill small { color: var(--muted); font-size: 0.78rem; }
 
     /* Encabezados */
-    .slide-header {
-      margin-bottom: 20px;
-    }
+    .slide-header { margin-bottom: 20px; }
 
     .section-tag {
       display: inline-block;
@@ -278,24 +357,11 @@
       margin-bottom: 4px;
     }
 
-    .slide-header p {
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+    .slide-header p { color: var(--muted); font-size: 0.94rem; }
 
     /* Grids y utilidades */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .mt-12 { margin-top: 12px; }
     .mt-16 { margin-top: 16px; }
     .mb-14 { margin-bottom: 14px; }
@@ -317,15 +383,8 @@
     }
 
     /* KPIs */
-    .kpi-row {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .kpi-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .kpi-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
     .kpi-box {
       background: #f9fbfd;
@@ -337,40 +396,14 @@
       gap: 4px;
     }
 
-    .kpi-primary {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    .kpi-green {
-      background: var(--green-soft);
-      border-color: #b7e2ce;
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      font-weight: 600;
-      opacity: 0.85;
-    }
-
-    .kpi-value {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
-
-    .kpi-box small {
-      font-size: 0.75rem;
-      opacity: 0.8;
-    }
+    .kpi-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .kpi-green { background: var(--green-soft); border-color: #b7e2ce; }
+    .kpi-label { font-size: 0.78rem; font-weight: 600; opacity: 0.85; }
+    .kpi-value { font-size: 1.45rem; font-weight: 800; }
+    .kpi-box small { font-size: 0.75rem; opacity: 0.8; }
 
     /* Tablas */
-    .clean-table, .matrix-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.86rem;
-    }
-
+    .clean-table, .matrix-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
     .clean-table th, .matrix-table th {
       text-align: left;
       padding: 9px 10px;
@@ -378,15 +411,7 @@
       color: var(--navy);
       font-weight: 700;
     }
-
-    .clean-table td, .matrix-table td {
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .row-highlight td {
-      background: #edf4fa;
-    }
+    .clean-table td, .matrix-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
 
     /* Barra composición */
     .stack-bar {
@@ -400,75 +425,20 @@
       margin-bottom: 14px;
     }
 
-    .stack-canon {
-      background: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-    }
-
-    .stack-admin {
-      background: var(--orange);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 6px;
-      text-align: center;
-    }
+    .stack-canon { background: var(--navy); display: flex; align-items: center; justify-content: center; padding: 6px; }
+    .stack-admin { background: var(--orange); display: flex; align-items: center; justify-content: center; padding: 6px; text-align: center; }
 
     /* Callouts */
-    .callout {
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-    }
-
-    .callout-orange {
-      background: var(--orange-soft);
-      border-left: 4px solid var(--orange);
-      color: #7c380a;
-    }
-
-    .callout-blue {
-      background: var(--navy-soft);
-      border-left: 4px solid var(--navy);
-      color: var(--navy-dark);
-    }
-
-    .mini-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-top: 8px;
-    }
+    .callout { padding: 12px 14px; border-radius: 10px; font-size: 0.84rem; }
+    .callout-orange { background: var(--orange-soft); border-left: 4px solid var(--orange); color: #7c380a; }
+    .callout-blue { background: var(--navy-soft); border-left: 4px solid var(--navy); color: var(--navy-dark); }
+    .mini-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
 
     /* Cálculos */
-    .calc-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 7px 0;
-      font-size: 0.9rem;
-    }
-
-    .calc-divider {
-      height: 1px;
-      background: var(--border);
-      margin: 8px 0;
-    }
-
-    .calc-total {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .calc-total strong {
-      font-size: 1.45rem;
-    }
-
+    .calc-item { display: flex; justify-content: space-between; padding: 7px 0; font-size: 0.9rem; }
+    .calc-divider { height: 1px; background: var(--border); margin: 8px 0; }
+    .calc-total { display: flex; justify-content: space-between; align-items: center; font-size: 1.05rem; font-weight: 700; color: var(--navy); }
+    .calc-total strong { font-size: 1.45rem; }
     .formula-box {
       margin-top: 10px;
       padding: 8px;
@@ -482,149 +452,34 @@
     }
 
     /* Listas de servicios */
-    .service-list, .owner-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.82rem;
-    }
-
-    .service-list li::before {
-      content: "✓ ";
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    .owner-list li::before {
-      content: "• ";
-      color: var(--orange);
-      font-weight: 700;
-    }
-
-    .compact-services h4 {
-      font-size: 0.85rem;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .compact-services ul {
-      list-style: none;
-      font-size: 0.78rem;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .compact-services li::before {
-      content: "✓ ";
-      color: var(--navy);
-      font-weight: 700;
-    }
+    .service-list, .owner-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; }
+    .service-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+    .owner-list li::before { content: "• "; color: var(--orange); font-weight: 700; }
+    .compact-services h4 { font-size: 0.85rem; color: var(--navy); margin-bottom: 8px; }
+    .compact-services ul { list-style: none; font-size: 0.78rem; display: flex; flex-direction: column; gap: 5px; }
+    .compact-services li::before { content: "✓ "; color: var(--navy); font-weight: 700; }
 
     /* Tarjetas de inmobiliarias */
-    .agency-card {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-      background: #f9fbfd;
-      position: relative;
-    }
+    .agency-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: #f9fbfd; position: relative; }
+    .agency-best { background: #fff; border: 2px solid var(--green); }
+    .agency-badge { position: absolute; top: -11px; left: 16px; background: var(--green); color: #fff; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 99px; }
+    .agency-card h3 { color: var(--navy); margin-top: 6px; font-size: 1.05rem; }
+    .agency-pct { font-size: 0.8rem; color: var(--muted); margin-bottom: 12px; }
+    .agency-line { display: flex; justify-content: space-between; font-size: 0.84rem; padding: 5px 0; border-bottom: 1px solid var(--border); }
+    .agency-total { display: flex; justify-content: space-between; font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-top: 10px; }
+    .agency-annual { margin-top: 8px; padding: 8px; border-radius: 8px; background: var(--navy-soft); text-align: center; font-size: 0.9rem; color: var(--navy); }
+    .agency-best .agency-annual { background: var(--green-soft); color: var(--green); }
 
-    .agency-best {
-      background: #fff;
-      border: 2px solid var(--green);
-    }
-
-    .agency-badge {
-      position: absolute;
-      top: -11px;
-      left: 16px;
-      background: var(--green);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 99px;
-    }
-
-    .agency-card h3 {
-      color: var(--navy);
-      margin-top: 6px;
-      font-size: 1.05rem;
-    }
-
-    .agency-pct {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .agency-line {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.84rem;
-      padding: 5px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .agency-total {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--navy);
-      margin-top: 10px;
-    }
-
-    .agency-annual {
-      margin-top: 8px;
-      padding: 8px;
-      border-radius: 8px;
-      background: var(--navy-soft);
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--navy);
-    }
-
-    .agency-best .agency-annual {
-      background: var(--green-soft);
-      color: var(--green);
-    }
-
-    /* Matriz de responsabilidades */
-    .legend-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 8px;
-    }
-
-    .badge-pill {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 99px;
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
-
+    /* Matriz */
+    .legend-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+    .badge-pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; }
     .role-agency { background: var(--navy-soft); color: var(--navy); }
     .role-owner { background: var(--green-soft); color: var(--green); }
     .role-shared { background: var(--gray-soft); color: #475569; }
-
-    .matrix-scroll {
-      max-height: 410px;
-      overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
+    .matrix-scroll { max-height: 410px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
 
     /* Gráficas Chart.js */
-    .chart-wrap {
-      position: relative;
-      height: 300px;
-      width: 100%;
-    }
+    .chart-wrap { position: relative; height: 300px; width: 100%; }
 
     /* Diferencias y balance */
     .diff-row {
@@ -637,18 +492,8 @@
       font-size: 0.85rem;
     }
 
-    .diff-row small {
-      display: block;
-      color: var(--muted);
-      font-size: 0.76rem;
-    }
-
-    .diff-val {
-      font-weight: 800;
-      color: var(--navy);
-      white-space: nowrap;
-    }
-
+    .diff-row small { display: block; color: var(--muted); font-size: 0.76rem; }
+    .diff-val { font-weight: 800; color: var(--navy); white-space: nowrap; }
     .diff-green { color: var(--green); }
     .diff-orange { color: var(--orange); }
 
@@ -669,10 +514,7 @@
     .bc-dark { border-left-color: var(--navy); }
 
     /* Conclusiones */
-    .conclusion-slide {
-      text-align: center;
-    }
-
+    .conclusion-slide { text-align: center; }
     .conclusion-box {
       background: #f9fbfd;
       border: 1px solid var(--border);
@@ -686,21 +528,8 @@
     .cb-blue { border-top-color: #2c6da4; }
     .cb-dark { border-top-color: var(--navy); }
     .cb-green { border-top-color: var(--green); }
-
-    .c-tag {
-      display: inline-block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .c-price {
-      margin-top: 12px;
-      font-weight: 800;
-      color: var(--navy);
-    }
+    .c-tag { display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+    .c-price { margin-top: 12px; font-weight: 800; color: var(--navy); }
 
     .decision-banner {
       margin: 22px auto 18px;
@@ -711,17 +540,8 @@
       border-radius: 14px;
     }
 
-    .decision-banner span {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      opacity: 0.8;
-    }
-
-    .decision-banner p {
-      font-size: 1.05rem;
-      margin-top: 6px;
-    }
+    .decision-banner span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.8; }
+    .decision-banner p { font-size: 1.05rem; margin-top: 6px; }
 
     /* Barra inferior */
     .bottom-bar {
@@ -739,109 +559,79 @@
       z-index: 100;
     }
 
-    .nav-btn {
-      padding: 8px 18px;
-      border-radius: 8px;
-      background: var(--bg);
-      color: var(--navy);
-      font-weight: 600;
-      font-size: 0.86rem;
-    }
-
-    .nav-primary {
-      background: var(--navy);
-      color: #fff;
-    }
-
-    .nav-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .dots {
-      display: flex;
-      gap: 7px;
-    }
-
-    .dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #cbd5e1;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .dot.active {
-      width: 24px;
-      border-radius: 99px;
-      background: var(--navy);
-    }
+    .nav-btn { padding: 8px 18px; border-radius: 8px; background: var(--bg); color: var(--navy); font-weight: 600; font-size: 0.86rem; }
+    .nav-primary { background: var(--navy); color: #fff; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .dots { display: flex; gap: 7px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #cbd5e1; cursor: pointer; transition: all 0.2s ease; }
+    .dot.active { width: 24px; border-radius: 99px; background: var(--navy); }
 
     /* Responsive */
     @media (max-width: 960px) {
-      .slide-card {
-        padding: 24px 18px;
-        min-height: auto;
-      }
-      .grid-2, .grid-3, .kpi-row, .kpi-3 {
-        grid-template-columns: 1fr;
-      }
-      .dots {
-        display: none;
-      }
+      .brand span:last-child { display: none; }
+      .slide-card { padding: 24px 18px; min-height: auto; }
+      .grid-2, .grid-3, .kpi-row, .kpi-3 { grid-template-columns: 1fr; }
+      .dots { display: none; }
+      .print-label { display: none; }
     }
 
     /* Impresión / PDF */
     @media print {
-      .top-bar, .bottom-bar {
-        display: none !important;
-      }
-      .deck-wrapper {
-        display: block;
-        padding: 0;
-      }
-      .slide {
-        display: block !important;
-        max-width: 100%;
-        page-break-after: always;
-        animation: none;
-      }
-      .slide-card {
-        box-shadow: none;
-        border: none;
-        min-height: auto;
-        padding: 18px;
-      }
-      .matrix-scroll {
-        max-height: none;
-        overflow: visible;
-      }
+      .top-bar, .bottom-bar, .transcript-drawer { display: none !important; }
+      .deck-wrapper { display: block; padding: 0; }
+      .slide { display: block !important; max-width: 100%; page-break-after: always; animation: none; }
+      .slide-card { box-shadow: none; border: none; min-height: auto; padding: 18px; }
+      .matrix-scroll { max-height: none; overflow: visible; }
     }
   </style>
 </head>
 <body>
-  <!-- Barra superior de control y progreso -->
+  <!-- Barra superior de control, audio y progreso -->
   <header class="top-bar">
     <div class="brand">
       <span class="brand-dot"></span>
-      <span>Presentación Ejecutiva · Comparativo 12 Meses</span>
+      <span>Presentación Ejecutiva · Para Óscar</span>
     </div>
     <div class="top-actions">
+      <!-- Reproductor de audio integrado por diapositiva -->
+      <div class="audio-bar" title="Explicación narrada en español">
+        <button id="audioToggleBtn" class="audio-btn" type="button">
+          <span id="audioIcon">▶</span>
+          <span id="audioLabel">Escuchar explicación</span>
+        </button>
+        <button id="audioStopBtn" class="audio-btn-secondary" type="button" disabled title="Detener audio">⏹</button>
+        <select id="audioSpeed" class="audio-speed" title="Velocidad de voz">
+          <option value="0.9">0.9x</option>
+          <option value="1" selected>1x</option>
+          <option value="1.15">1.15x</option>
+          <option value="1.25">1.25x</option>
+        </select>
+        <button id="transcriptBtn" class="audio-btn-secondary" type="button" title="Ver guion escrito">📝</button>
+      </div>
+
       <span id="slideCounter" class="slide-counter">1 / 10</span>
       <button id="printBtn" class="btn-outline" type="button" title="Imprimir o guardar en PDF">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M6 9V2h12v7"></path>
           <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
           <rect x="6" y="14" width="12" height="8"></rect>
         </svg>
-        Imprimir / PDF
+        <span class="print-label">PDF</span>
       </button>
     </div>
     <div class="progress-track">
       <div id="progressBar" class="progress-fill"></div>
     </div>
   </header>
+
+  <!-- Panel lateral con el texto del audio -->
+  <aside id="transcriptDrawer" class="transcript-drawer" aria-label="Guion de explicación">
+    <div class="transcript-head">
+      <strong>Guion de esta diapositiva</strong>
+      <button id="closeTranscriptBtn" class="audio-btn-secondary" type="button">✕</button>
+    </div>
+    <div id="transcriptBody" class="transcript-body"></div>
+  </aside>
 
   <!-- Escenario de diapositivas 16:9 -->
   <main class="deck-wrapper">
@@ -873,9 +663,10 @@
           </div>
         </div>
 
-        <button class="btn-primary next-trigger" type="button">
-          Iniciar presentación →
-        </button>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <button class="btn-primary next-trigger" type="button">Iniciar presentación →</button>
+          <button id="heroListenBtn" class="btn-outline" type="button" style="padding: 13px 20px;">▶ Escuchar introducción</button>
+        </div>
       </div>
     </section>
 
@@ -1246,7 +1037,7 @@
       </div>
     </section>
 
-<!-- DIAPOSITIVA 9: ANÁLISIS ESTRATÉGICO (REDISEÑADA) -->
+    <!-- DIAPOSITIVA 9: ANÁLISIS ESTRATÉGICO (REDISEÑADA) -->
     <section class="slide" data-slide="9">
       <div class="slide-card">
         <div class="slide-header">
@@ -1321,6 +1112,7 @@
         </div>
       </div>
     </section>
+
     <!-- DIAPOSITIVA 10: CONCLUSIONES Y DECISIÓN -->
     <section class="slide" data-slide="10">
       <div class="slide-card conclusion-slide">
@@ -1379,8 +1171,55 @@
       const printBtn = document.getElementById("printBtn");
       const restartBtn = document.getElementById("restartBtn");
 
+      // Controles de audio
+      const audioToggleBtn = document.getElementById("audioToggleBtn");
+      const audioStopBtn = document.getElementById("audioStopBtn");
+      const audioIcon = document.getElementById("audioIcon");
+      const audioLabel = document.getElementById("audioLabel");
+      const audioSpeed = document.getElementById("audioSpeed");
+      const heroListenBtn = document.getElementById("heroListenBtn");
+      const transcriptBtn = document.getElementById("transcriptBtn");
+      const transcriptDrawer = document.getElementById("transcriptDrawer");
+      const transcriptBody = document.getElementById("transcriptBody");
+      const closeTranscriptBtn = document.getElementById("closeTranscriptBtn");
+
       let currentSlide = 0;
       let chartsInitialized = false;
+      let speechState = "idle"; // idle | playing | paused
+      const synth = window.speechSynthesis || null;
+
+      // Guiones detallados de narración por diapositiva (para Óscar)
+      const narrationScripts = [
+        // 1. Portada
+        "Hola Óscar. Esta presentación compara de forma clara, objetiva y con números exactos las tres modalidades disponibles para arrendar nuestro apartamento durante doce meses. Revisaremos: primero, el Corretaje, que es un pago único inicial; segundo, la Consignación Total, donde una inmobiliaria administra el inmueble todo el año; y tercero, Solo Seguro con don Gustavo, donde ahorramos en comisiones pero asumimos toda la gestión. En cada diapositiva puedes presionar el botón Escuchar explicación para oír el detalle de lo que aparece en pantalla.",
+
+        // 2. Datos económicos base
+        "En esta segunda diapositiva definimos los cuatro datos base de todo el análisis. Primero, el canon total mensual es de siete millones doscientos mil pesos, y ya incluye la administración. Segundo, la administración del edificio cuesta un millón doscientos mil pesos. Tercero, el canon neto de arrendamiento es de seis millones de pesos. Y cuarto, el periodo de comparación es de doce meses. Abajo a la izquierda ves la barra de composición: seis millones equivalen al 83,3 por ciento y la administración al 16,7 por ciento. La regla clave es no sumar nunca la administración otra vez a los siete millones doscientos mil. Y abajo a la derecha ves qué base usa cada modalidad: el corretaje se calcula sobre el canon neto de seis millones; la consignación calcula comisión y seguro sobre los siete millones doscientos mil; y los seguros de corretaje y de don Gustavo se calculan como el 50 por ciento del total mensual, es decir, tres millones seiscientos mil pesos.",
+
+        // 3. Corretaje
+        "La primera modalidad es el Corretaje. Aquí la inmobiliaria cobra un solo canon neto por conseguir al arrendatario y formalizar la vinculación inicial. No es administración mensual. A la izquierda ves el cálculo exacto: la comisión única es de seis millones de pesos, más el seguro anual de tres millones seiscientos mil pesos, que corresponde al 50 por ciento de siete millones doscientos mil. En total, el costo inicial es de nueve millones seiscientos mil pesos. A la derecha están los 13 servicios que incluye: avalúo y fijación del canon, fotografía y publicidad en portales, búsqueda de interesados, atención y programación de visitas, mostrar el apartamento, estudio de documentos con la aseguradora, verificación de solvencia, gestión del seguro, elaboración del contrato, firma, inventario de entrega, registro fotográfico y entrega formal. Lo más importante es el aviso naranja: una vez entregado el apartamento, la inmobiliaria termina su gestión y tú, Óscar, asumes la administración durante los doce meses.",
+
+        // 4. Consignación Total
+        "La segunda modalidad es la Consignación Total, donde la inmobiliaria se encarga integralmente del apartamento durante todo el año. Tanto la comisión como el seguro se calculan mensualmente sobre los siete millones doscientos mil pesos. En pantalla ves los 21 servicios incluidos, divididos en tres grupos. Primero, comercialización e ingreso: avalúo comercial, fotografía y video, filtro de interesados, estudio de solvencia en centrales de riesgo, trámite de póliza o fianza, redacción del contrato, inventario inicial y entrega. Segundo, gestión financiera y administrativa: recaudo mensual, pago y control de administración, facturación y cobranza, cálculo del incremento anual del IPC, control de servicios públicos, estados de cuenta y certificados tributarios. Y tercero, mantenimiento, riesgos y cierre: atención al inquilino, diagnóstico y cotización de arreglos, supervisión de mantenimiento, atención de emergencias, reclamaciones ante la aseguradora, acompañamiento jurídico según contrato e inspección final con liquidación.",
+
+        // 5. Comparativo inmobiliarias
+        "En esta diapositiva comparamos las tres propuestas de consignación total, siempre sobre la base de siete millones doscientos mil pesos y con IVA del 19 por ciento sobre la comisión. Primero, Techos Urbanos, que tiene la menor tarifa: comisión del 8 por ciento equivalente a quinientos setenta y seis mil pesos, IVA de ciento nueve mil cuatrocientos cuarenta pesos, y seguro del 2,57 por ciento por ciento ochenta y cinco mil cuarenta pesos. Su total mensual es de ochocientos setenta mil cuatrocientos ochenta pesos, y al año suma diez millones cuatrocientos cuarenta y cinco mil setecientos sesenta pesos. Segundo, REMAX: comisión del 12 por ciento por ochocientos sesenta y cuatro mil pesos, IVA de ciento sesenta y cuatro mil ciento sesenta pesos, y un seguro supuesto del 2,59 por ciento por ciento ochenta y seis mil cuatrocientos ochenta pesos. Total mensual: un millón doscientos catorce mil seiscientos cuarenta pesos; anual: catorce millones quinientos setenta y cinco mil seiscientos ochenta pesos. Tercero, RV Inmobiliaria: comisión del 12,5 por ciento por novecientos mil pesos, IVA de ciento setenta y un mil pesos, y seguro supuesto del 2,59 por ciento. Total mensual: un millón doscientos cincuenta y siete mil cuatrocientos ochenta pesos; anual: quince millones ochenta y nueve mil setecientos sesenta pesos. Recuerda la nota naranja: el 2,59 por ciento en REMAX y RV es un supuesto comparativo de simulación.",
+
+        // 6. Solo Seguro Don Gustavo
+        "La tercera modalidad es Solo Seguro con don Gustavo. Aquí no se contrata inmobiliaria: tú realizas todas las gestiones y contratas únicamente la póliza de seguro. Arriba ves el cálculo: el 50 por ciento de siete millones doscientos mil es tres millones seiscientos mil pesos, más un adicional de doscientos mil pesos para incluir la administración. Eso da un total anual de tres millones ochocientos mil pesos, equivalente a trescientos dieciséis mil seiscientos sesenta y siete pesos mensuales prorrateados. Abajo ves las responsabilidades que asumes en tres etapas. Antes del arrendamiento: publicidad, fotos, buscar arrendatario, responder mensajes, agendar y mostrar el apartamento, verificar documentos, estudio de aseguradora, contrato, activar el seguro, inventario y entrega. Durante el arrendamiento: verificar pagos, controlar administración y servicios, atender al inquilino, visitas, emergencias, buscar técnicos, coordinar y supervisar arreglos, pagos iniciales cuando corresponda, reclamaciones con facturas y asesoría jurídica. Y al finalizar: inspeccionar el apartamento, comparar el inventario, verificar daños, liquidar obligaciones y formalizar la devolución.",
+
+        // 7. Matriz de responsabilidades
+        "En esta matriz de 19 actividades comparamos quién hace cada gestión. Las etiquetas azules corresponden a la inmobiliaria, las verdes al propietario y las grises a actividades compartidas. Mira el contraste claro en las tres columnas: en Corretaje, las primeras nueve actividades, desde publicidad hasta entrega del apartamento, son azules, pero a partir de la cobranza mensual todo pasa a ser verde, es decir, responsabilidad del propietario, y solo el inventario final es compartido. En Consignación Total, toda la columna es azul porque la inmobiliaria asume la operación completa. Y en Solo Seguro, absolutamente toda la columna es verde porque tú haces todo desde el primer día hasta la entrega final.",
+
+        // 8. Comparativo financiero anual (Chart.js)
+        "Aquí tenemos dos gráficas de barras interactivas. A la izquierda, el costo total anual de cada opción: Solo Seguro con don Gustavo cuesta tres millones ochocientos mil pesos; Corretaje más seguro cuesta nueve millones seiscientos mil; Techos Urbanos cuesta diez millones cuatrocientos cuarenta y cinco mil setecientos sesenta; REMAX cuesta catorce millones quinientos setenta y cinco mil seiscientos ochenta; y RV cuesta quince millones ochenta y nueve mil setecientos sesenta pesos. A la derecha, el mismo comparativo llevado a valor mensual equivalente: trescientos dieciséis mil seiscientos sesenta y siete para Solo Seguro, ochocientos mil para Corretaje, ochocientos setenta mil cuatrocientos ochenta para Techos Urbanos, un millón doscientos catorce mil seiscientos cuarenta para REMAX, y un millón doscientos cincuenta y siete mil cuatrocientos ochenta para RV. Ten presente la aclaración: los ochocientos mil del corretaje son solo una división matemática del pago inicial entre doce meses, no una comisión mensual.",
+
+        // 9. Análisis estratégico rediseñado
+        "Esta es la diapositiva clave para tomar la decisión, Óscar. A la izquierda ves una escalera de costo contra carga operativa. En el primer escalón está Solo Seguro, por trescientos dieciséis mil seiscientos sesenta y siete pesos al mes: ahorras lo máximo en comisiones, pero te quedas con las 19 gestiones. En el segundo escalón está Corretaje: pagas cuatrocientos ochenta y tres mil trescientos treinta y tres pesos más al mes en promedio, es decir, cinco millones ochocientos mil extra al año, solo para quitarte la búsqueda y firma inicial, pero luego administras todo el año. Y en el tercer escalón está Techos Urbanos, por ochocientos setenta mil cuatrocientos ochenta pesos al mes. Ahora mira el cuadro azul arriba a la derecha: si ya pensábamos pagar corretaje, por apenas setenta mil cuatrocientos ochenta pesos más al mes, que son ochocientos cuarenta y cinco mil setecientos sesenta pesos al año, Techos Urbanos nos quita toda la administración de los doce meses. Y abajo a la derecha ves por qué descartaríamos REMAX y RV: bajo el supuesto comparativo de seguro, costarían cuatro coma uno y cuatro coma seis millones de pesos más al año por el mismo tipo de servicio.",
+
+        // 10. Conclusiones
+        "Para cerrar, aquí tienes el resumen en tres ideas. Primera: en Corretaje pagas nueve millones seiscientos mil una sola vez para conseguir al arrendatario y entregar el apartamento, pero luego administras tú. Segunda: en Consignación Total delegas toda la administración durante el año, y Techos Urbanos ofrece la menor tarifa comparada con diez millones cuatrocientos cuarenta y cinco mil setecientos sesenta pesos al año. Tercera: en Solo Seguro pagas solo tres millones ochocientos mil al año, pero conservas toda la carga operativa. La decisión final depende de una sola pregunta: ¿preferimos priorizar el ahorro asumiendo la gestión directa, o invertir en delegar la administración integral durante los doce meses?"
+      ];
 
       // Matriz de responsabilidades (19 filas)
       const matrixData = [
@@ -1404,6 +1243,89 @@
         ["Asesoría jurídica", "owner", "agency", "owner"],
         ["Inventario final", "shared", "agency", "owner"]
       ];
+
+      function updateAudioUI() {
+        if (speechState === "playing") {
+          audioIcon.textContent = "⏸";
+          audioLabel.textContent = "Pausar audio";
+          audioToggleBtn.classList.add("is-playing");
+          audioStopBtn.disabled = false;
+        } else if (speechState === "paused") {
+          audioIcon.textContent = "▶";
+          audioLabel.textContent = "Reanudar audio";
+          audioToggleBtn.classList.remove("is-playing");
+          audioStopBtn.disabled = false;
+        } else {
+          audioIcon.textContent = "▶";
+          audioLabel.textContent = "Escuchar explicación";
+          audioToggleBtn.classList.remove("is-playing");
+          audioStopBtn.disabled = true;
+        }
+      }
+
+      function stopAudio() {
+        if (synth) synth.cancel();
+        speechState = "idle";
+        updateAudioUI();
+      }
+
+      function pickSpanishVoice() {
+        if (!synth) return null;
+        const voices = synth.getVoices();
+        return (
+          voices.find(v => v.lang.toLowerCase().startsWith("es-co")) ||
+          voices.find(v => v.lang.toLowerCase().startsWith("es-mx")) ||
+          voices.find(v => v.lang.toLowerCase().startsWith("es-us")) ||
+          voices.find(v => v.lang.toLowerCase().startsWith("es")) ||
+          null
+        );
+      }
+
+      function playCurrentSlideAudio() {
+        if (!synth) {
+          alert("Tu navegador no soporta lectura en voz alta. Usa el botón de guion (📝) para leer la explicación.");
+          return;
+        }
+        if (speechState === "playing") {
+          synth.pause();
+          speechState = "paused";
+          updateAudioUI();
+          return;
+        }
+        if (speechState === "paused") {
+          synth.resume();
+          speechState = "playing";
+          updateAudioUI();
+          return;
+        }
+
+        synth.cancel();
+        const text = narrationScripts[currentSlide] || "";
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "es-CO";
+        utter.rate = Number(audioSpeed.value) || 1;
+        const voice = pickSpanishVoice();
+        if (voice) utter.voice = voice;
+
+        utter.onstart = () => {
+          speechState = "playing";
+          updateAudioUI();
+        };
+        utter.onend = () => {
+          speechState = "idle";
+          updateAudioUI();
+        };
+        utter.onerror = () => {
+          speechState = "idle";
+          updateAudioUI();
+        };
+
+        synth.speak(utter);
+      }
+
+      function updateTranscript() {
+        transcriptBody.textContent = narrationScripts[currentSlide] || "";
+      }
 
       function roleBadge(role) {
         if (role === "agency") return `<span class="badge-pill role-agency">Inmobiliaria</span>`;
@@ -1466,18 +1388,12 @@
           maintainAspectRatio: false,
           plugins: {
             legend: { display: false },
-            tooltip: {
-              callbacks: {
-                label: ctx => formatCOP(ctx.raw)
-              }
-            }
+            tooltip: { callbacks: { label: ctx => formatCOP(ctx.raw) } }
           },
           scales: {
             y: {
               beginAtZero: true,
-              ticks: {
-                callback: v => "$" + (v / 1000000).toFixed(1) + "M"
-              }
+              ticks: { callback: v => "$" + (v / 1000000).toFixed(1) + "M" }
             }
           }
         };
@@ -1486,14 +1402,7 @@
         if (annualCtx) {
           new Chart(annualCtx, {
             type: "bar",
-            data: {
-              labels,
-              datasets: [{
-                data: annualValues,
-                backgroundColor: barColors,
-                borderRadius: 6
-              }]
-            },
+            data: { labels, datasets: [{ data: annualValues, backgroundColor: barColors, borderRadius: 6 }] },
             options: commonOptions
           });
         }
@@ -1502,22 +1411,13 @@
         if (monthlyCtx) {
           new Chart(monthlyCtx, {
             type: "bar",
-            data: {
-              labels,
-              datasets: [{
-                data: monthlyValues,
-                backgroundColor: barColors,
-                borderRadius: 6
-              }]
-            },
+            data: { labels, datasets: [{ data: monthlyValues, backgroundColor: barColors, borderRadius: 6 }] },
             options: {
               ...commonOptions,
               scales: {
                 y: {
                   beginAtZero: true,
-                  ticks: {
-                    callback: v => "$" + Math.round(v / 1000) + "k"
-                  }
+                  ticks: { callback: v => "$" + Math.round(v / 1000) + "k" }
                 }
               }
             }
@@ -1536,6 +1436,8 @@
 
       function goToSlide(index) {
         if (index < 0 || index >= slides.length) return;
+        stopAudio();
+
         slides[currentSlide].classList.remove("active");
         currentSlide = index;
         const activeSlide = slides[currentSlide];
@@ -1550,10 +1452,29 @@
           dot.classList.toggle("active", i === currentSlide);
         });
 
+        updateTranscript();
         animateCounters(activeSlide);
         if (currentSlide === 7) initCharts();
         window.scrollTo({ top: 0, behavior: "smooth" });
       }
+
+      // Eventos de navegación y audio
+      audioToggleBtn.addEventListener("click", playCurrentSlideAudio);
+      audioStopBtn.addEventListener("click", stopAudio);
+      if (heroListenBtn) heroListenBtn.addEventListener("click", playCurrentSlideAudio);
+      audioSpeed.addEventListener("change", () => {
+        if (speechState === "playing") {
+          stopAudio();
+          playCurrentSlideAudio();
+        }
+      });
+
+      transcriptBtn.addEventListener("click", () => {
+        transcriptDrawer.classList.toggle("open");
+      });
+      closeTranscriptBtn.addEventListener("click", () => {
+        transcriptDrawer.classList.remove("open");
+      });
 
       prevBtn.addEventListener("click", () => goToSlide(currentSlide - 1));
       nextBtn.addEventListener("click", () => goToSlide(currentSlide + 1));
@@ -1568,9 +1489,13 @@
       });
 
       printBtn.addEventListener("click", () => {
+        stopAudio();
         initCharts();
         setTimeout(() => window.print(), 250);
       });
+
+      // Detener voz al cerrar o recargar la página
+      window.addEventListener("beforeunload", stopAudio);
 
       renderMatrix();
       buildDots();
